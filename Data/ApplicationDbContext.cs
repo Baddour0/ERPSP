@@ -31,6 +31,11 @@ public class ApplicationDbContext : DbContext
         {
             optionsBuilder.UseNpgsql(tenant.ConnectionString);
         }
+        else if (!optionsBuilder.IsConfigured)
+        {
+            // Fallback for EF Core Design-Time (so we can generate migrations)
+            optionsBuilder.UseNpgsql("Host=192.168.213.129;port=5432;Database=ERPSB_demo;Username=postgres;Password=123456");
+        }
         
         base.OnConfiguring(optionsBuilder);
     }
