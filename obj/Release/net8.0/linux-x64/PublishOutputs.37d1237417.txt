@@ -1,0 +1,15 @@
+D:\ERPSB\publish\ERPSB
+D:\ERPSB\publish\appsettings.json
+D:\ERPSB\publish\ERPSB.dll
+D:\ERPSB\publish\ERPSB.runtimeconfig.json
+D:\ERPSB\publish\ERPSB.pdb
+D:\ERPSB\publish\Microsoft.EntityFrameworkCore.dll
+D:\ERPSB\publish\Microsoft.EntityFrameworkCore.Abstractions.dll
+D:\ERPSB\publish\Microsoft.EntityFrameworkCore.Relational.dll
+D:\ERPSB\publish\Microsoft.OpenApi.dll
+D:\ERPSB\publish\Npgsql.dll
+D:\ERPSB\publish\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+D:\ERPSB\publish\Swashbuckle.AspNetCore.Swagger.dll
+D:\ERPSB\publish\Swashbuckle.AspNetCore.SwaggerGen.dll
+D:\ERPSB\publish\Swashbuckle.AspNetCore.SwaggerUI.dll
+D:\ERPSB\publish\ERPSB.deps.json

@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # ── .NET 8 Backend ───────────────────────────────────────
+  api:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: erpsb_api
+    restart: always
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      # Point to the PostgreSQL instance running natively on the VM host
+      - ConnectionStrings__CatalogConnection=Host=host.docker.internal;Port=5432;Database=ERPSB_Catalog;Username=erpsb_user;Password=StrongPassword123!
+    # No ports exposed to the host directly because Nginx handles it
+    expose:
+      - "5000"
+
+  # ── Nginx + HTML/JS Frontend ─────────────────────────────
+  frontend:
+    build:
+      context: ../ERPSB-Frontend
+      dockerfile: Dockerfile
+    container_name: erpsb_frontend
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - api
